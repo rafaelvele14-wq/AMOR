@@ -1,0 +1,314 @@
+﻿:root{
+  --rosa1:#ff9a9e;
+  --rosa2:#fad0c4;
+  --lilas:#fbc2eb;
+  --azul:#a6c1ee;
+  --texto:#ffffff;
+  --texto2:#ffeff5;
+  --accent:#ff1e56;
+  --accent2:#ff8a5c;
+  --accent3:#ffd56b;
+  --card-bg:#fff4f7;
+  --card-borda:#ffb6c1;
+  --card-sombra:rgba(0,0,0,.18);
+}
+
+/* Reset e body */
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--texto);
+  text-align:center;
+  background: linear-gradient(135deg,var(--rosa1),var(--rosa2),var(--lilas),var(--azul));
+  background-size:400% 400%;
+  animation:bgMove 16s ease infinite;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+/* Fundo animado */
+@keyframes bgMove{
+  0%{background-position:0 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0 50%;}
+}
+
+/* Títulos e subtítulos */
+h1{
+  margin:32px 12px 6px;
+  font-size:clamp(28px,6vw,56px);
+  letter-spacing:.5px;
+  text-shadow:2px 2px 10px rgba(0,0,0,.35);
+  animation:titlePulse 2s infinite;
+}
+@keyframes titlePulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.03);}
+  100%{transform:scale(1);}
+}
+.sub{
+  margin:0 12px 18px;
+  font-size:clamp(14px,2.8vw,22px);
+  color:var(--texto2);
+  text-shadow:1px 1px 6px rgba(0,0,0,.35);
+}
+
+/* Cronômetro */
+#contador{
+  font-weight:800;
+  font-size:clamp(20px,5vw,38px);
+  margin-top:10px;
+  text-shadow:3px 3px 8px rgba(0,0,0,.5);
+}
+
+/* Barra de progresso */
+.progress-wrap{
+  width:min(900px,90vw);
+  margin:16px auto 8px;
+  text-align:left;
+}
+.progress-label{
+  font-size:13px;
+  opacity:.95;
+  margin:6px 0 8px 4px;
+}
+.progress{
+  height:20px;
+  border-radius:24px;
+  overflow:hidden;
+  background:rgba(255,255,255,.35);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.15);
+}
+.progress>div{
+  height:100%;
+  width:0%;
+  transition:width 1s ease;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+}
+
+/* CARTÕES 3D */
+.card-area{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+  width:min(1000px,92vw);
+  margin:20px auto 8px;
+}
+.card{
+  position:relative;
+  width:min(720px,94vw);
+  perspective:1200px;
+  border-radius:24px;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.card-inner{
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.card.flip .card-inner{transform:rotateY(180deg);}
+.card-face{
+  position:relative;
+  backface-visibility:hidden;
+  background:var(--card-bg);
+  border-radius:22px;
+  padding:22px 18px;
+  box-shadow:0 10px 24px var(--card-sombra);
+  color:#7a2c3f;
+  text-align:left;
+}
+/* Removendo borda do cartão da frente */
+.card-face.front{
+  border:none;
+}
+.card-face.back{
+  border:3px solid var(--card-borda);
+  transform:rotateY(180deg);
+}
+.sticker{
+  position:absolute;
+  top:-14px;
+  left:-14px;
+  background:#ffe2ea;
+  border:2px dashed #ff9bb3;
+  padding:6px 10px;
+  border-radius:12px;
+  transform:rotate(-6deg);
+  font-weight:800;
+  color:#b4203e;
+}
+.card h3{margin:0 0 6px; font-size:clamp(18px,3.8vw,26px);}
+.card p{margin:8px 0 0; font-size:clamp(14px,2.8vw,18px); line-height:1.6;}
+.cartao-controls{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.contador-dia{
+  margin-left:auto;
+  font-weight:800;
+  color:#c51f4a;
+}
+
+/* Imagens do cartão com borda exata */
+.card-face img{
+  display:block;
+  margin:12px auto;
+  border-radius:16px;
+  border:2px solid var(--accent2);
+}
+/* Ajustando tamanhos exatos para cada imagem do cartão */
+.card-face img[src$="1.jpg"]{width:360px; height:657px;}
+.card-face img[src$="2.jpg"]{width:370px; height:657px;}
+.card-face img[src$="3.jpg"]{width:493px; height:657px;}
+.card-face img[src$="4.jpg"]{width:370px; height:657px;}
+.card-face img[src$="5.jpg"]{width:304px; height:657px;}
+.card-face img[src$="6.jpg"]{width:370px; height:657px;}
+.card-face img[src$="7.jpg"]{width:370px; height:657px;}
+.card-face img[src$="8.jpg"]{width:450px; height:600px;}
+.card-face img[src$="9.jpg"]{width:370px; height:657px;}
+.card-face img[src$="10.jpg"]{width:338px; height:600px;}
+
+/* CARROSSEL */
+.carousel{
+  position:relative;
+  width:min(1000px,92vw);
+  height:min(520px,60vw);
+  margin:18px auto 10px;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 12px 26px rgba(0,0,0,.25);
+  background:rgba(255,255,255,.12);
+}
+.carousel img{
+  display:block;
+  margin:0 auto;
+  border-radius:14px;
+  filter:contrast(1.03) saturate(1.06);
+}
+
+/* Ajuste específico para cada imagem do carrossel */
+.carousel img[src$="1.jpg"]{width:360px; height:657px;}
+.carousel img[src$="2.jpg"]{width:370px; height:657px;}
+.carousel img[src$="3.jpg"]{width:493px; height:657px;}
+.carousel img[src$="4.jpg"]{width:370px; height:657px;}
+.carousel img[src$="5.jpg"]{width:304px; height:657px;}
+.carousel img[src$="6.jpg"]{width:370px; height:657px;}
+.carousel img[src$="7.jpg"]{width:370px; height:657px;}
+.carousel img[src$="8.jpg"]{width:450px; height:600px;}
+.carousel img[src$="9.jpg"]{width:370px; height:657px;}
+.carousel img[src$="10.jpg"]{width:338px; height:600px;}
+
+/* Dots */
+.dots{
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:8px;
+}
+.dot{
+  width:10px; height:10px; border-radius:50%;
+  background:#ffffffbb;
+  cursor:pointer;
+  box-shadow:0 0 8px rgba(0,0,0,.3);
+}
+.dot.active{background:#fff;}
+
+/* MÚSICA */
+.music-wrap{
+  margin:16px 0 6px;
+}
+#musicaBtn{
+  padding:10px 18px;
+  border:0;
+  border-radius:24px;
+  background:#fff;
+  color:#c51f4a;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+
+/* CORAÇÕES ANIMADOS */
+.cora{
+  position:fixed;
+  top:-12px;
+  color:var(--accent);
+  font-size:20px;
+  opacity:.9;
+  animation:cair linear infinite;
+  cursor:pointer;
+  user-select:none;
+}
+@keyframes cair{
+  to{transform:translateY(102vh) rotate(360deg); opacity:0;}
+}
+
+/* CONFETE */
+#confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  display:block;
+  z-index:999;
+}
+
+/* NOIVADO */
+#noivado{
+  display:none;
+  margin-top:22px;
+  animation:fadeIn 1.6s ease forwards;
+}
+#noivado h2{
+  font-size:clamp(24px,5vw,42px);
+  font-weight:900;
+  color:#ff1e56;
+  text-shadow:2px 2px 12px rgba(0,0,0,.5);
+  margin:0 0 14px;
+}
+#noivado p{
+  color:#7a2c3f;
+  font-size:clamp(16px,2.8vw,24px);
+  max-width:820px;
+  margin:0 auto 16px;
+  line-height:1.7;
+  text-shadow:1px 1px 6px rgba(0,0,0,.25);
+}
+.noivado-cards{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:24px;
+  margin-top:10px;
+}
+.noivado-card{
+  background:#fff4f7;
+  border:3px solid #ffb6c1;
+  border-radius:18px;
+  box-shadow:0 12px 26px rgba(0,0,0,.25);
+  overflow:hidden;
+  animation:cardPop 1s ease both;
+}
+.noivado-card:nth-child(2){animation-delay:.2s;}
+.noivado-card img{
+  display:block;
+  width:min(340px,80vw);
+  height:auto;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn{
+  0%{opacity:0; transform:translateY(30px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+@keyframes cardPop{
+  0%{opacity:0; transform:scale(.7) rotate(-8deg);}
+  50%{opacity:1; transform:scale(1.06) rotate(4deg);}
+  100%{transform:scale(1) rotate(0);}
+}

@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Liliane & Rafael — Contagem Romântica 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <h1>💖 Liliane & Rafael 💖</h1>
+  <div class="sub">15 dias de amor — Cada dia conta ✨</div>
+
+  <!-- Cronômetro de dias -->
+  <div id="contador">Carregando…</div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">Progresso do amor</div>
+    <div class="progress"><div id="barra"></div></div>
+  </div>
+
+  <!-- Frase motivacional -->
+  <div id="fraseMotivacional" class="sub">💌 Cada dia é uma nova oportunidade de amar mais 💖</div>
+
+  <!-- CARTÕES 3D -->
+  <div class="card-area">
+    <div class="card" id="cartao">
+      <div class="card-inner">
+        <div class="card-face front">
+          <div class="sticker">Cartinha do dia 💌</div>
+          <h3 id="cartaoTitulo">Dia 1 • Nosso amor</h3>
+          <p id="cartaoTexto">Um começo doce para 15 dias de amor. 💕</p>
+        </div>
+        <div class="card-face back">
+          <h3>💖 Surpresa do Dia 💖</h3>
+          <p id="mensagemAutomatica">Te amo, Liliane! Cada dia é especial ao seu lado.</p>
+        </div>
+      </div>
+      <div class="cartao-controls">
+        <span class="contador-dia" id="badgeDia">1 / 15</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARROSSEL -->
+  <div class="carousel" id="carousel">
+    <img id="fotoAtual" src="fotos/1.jpg" alt="Foto do amor" />
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- MÚSICA -->
+  <div class="music-wrap">
+    <button id="musicaBtn">🎶 Tocar Música</button>
+    <audio id="musica" loop>
+      <source src="romantic.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- SURPRESA DO NOIVADO -->
+  <div id="noivado">
+    <h2>💍 Pedido de Noivado 💖</h2>
+    <p>“<strong>Sobrevivemos a tantos dias de amor… agora quero passar todos os dias da minha vida com você ao meu lado. Liliane, aceita ser minha noiva?</strong> 😍💖💍”</p>
+    <div class="noivado-cards">
+      <div class="noivado-card"><img src="fotos/noivado1.jpg" alt="Buquê de flores"></div>
+      <div class="noivado-card"><img src="fotos/noivado2.jpg" alt="Caixinha com anel"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
